@@ -1,0 +1,10 @@
+keys:
+  - &personal age1g8lud7ccqkxtkpmrj90wuzz3ufsqszh84xtjdggz4chvwvcwhezszt85nd
+  - &realme age1hfrg3qcnm62r6k9w33kgdwk4pypezk2cfldy3m0q6l0zxvl0qgcq64mdff
+
+creation_rules:
+  - path_regex: secrets/realme\.yaml$
+    key_groups:
+      - age:
+          - *personal
+          - *realme

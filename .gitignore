@@ -1,0 +1,9 @@
+result
+result-*
+.DS_Store
+
+.env
+.env.*
+*.pem
+*.key
+keys.txt
