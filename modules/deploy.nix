@@ -1,7 +1,22 @@
 {
   users.users.deploy = {
     isNormalUser = true;
-    extraGroups = [ "comin" ];
     hashedPassword = "!";
   };
+
+  nix.settings.trusted-users = [ "deploy" ];
+
+  security.sudo.extraRules = [
+    {
+      users = [ "deploy" ];
+      runAs = "root";
+
+      commands = [
+        {
+          command = "ALL";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
 }

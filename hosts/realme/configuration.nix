@@ -15,7 +15,6 @@
     ../../modules/frp.nix
     ../../modules/laptop.nix
     ../../modules/sops.nix
-    ../../modules/comin.nix
     ../../modules/deploy.nix
   ];
 
@@ -34,7 +33,6 @@
     extraGroups = [
       "wheel"
       "networkmanager"
-      "comin"
     ];
   };
 

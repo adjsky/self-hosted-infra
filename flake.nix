@@ -9,28 +9,41 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    comin = {
-      url = "github:nlewo/comin";
+    deploy-rs = {
+      url = "github:serokell/deploy-rs";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
   outputs =
     {
+      self,
       nixpkgs,
       sops-nix,
-      comin,
+      deploy-rs,
       ...
     }:
     {
       nixosConfigurations.realme = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
+
         modules = [
           sops-nix.nixosModules.sops
-          comin.nixosModules.comin
-
           ./hosts/realme/configuration.nix
         ];
       };
+
+      deploy.nodes.realme = {
+        hostname = "realme";
+        sshUser = "deploy";
+        remoteBuild = true;
+
+        profiles.system = {
+          user = "root";
+          path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.realme;
+        };
+      };
+
+      checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
     };
 }
