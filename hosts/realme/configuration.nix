@@ -16,6 +16,7 @@
     ../../modules/laptop.nix
     ../../modules/sops.nix
     ../../modules/comin.nix
+    ../../modules/deploy.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
@@ -33,6 +34,7 @@
     extraGroups = [
       "wheel"
       "networkmanager"
+      "comin"
     ];
   };
 
