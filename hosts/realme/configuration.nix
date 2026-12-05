@@ -15,6 +15,7 @@
     ../../modules/frp.nix
     ../../modules/laptop.nix
     ../../modules/sops.nix
+    ../../modules/comin.nix
   ];
 
   boot.loader.systemd-boot.enable = true;

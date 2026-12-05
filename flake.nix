@@ -8,15 +8,29 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-  };
 
-  outputs = { nixpkgs, sops-nix, ... }: {
-    nixosConfigurations.realme = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      modules = [
-        sops-nix.nixosModules.sops
-        ./hosts/realme/configuration.nix
-      ];
+    comin = {
+      url = "github:nlewo/comin";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
+
+  outputs =
+    {
+      nixpkgs,
+      sops-nix,
+      comin,
+      ...
+    }:
+    {
+      nixosConfigurations.realme = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          sops-nix.nixosModules.sops
+          comin.nixosModules.comin
+
+          ./hosts/realme/configuration.nix
+        ];
+      };
+    };
 }
