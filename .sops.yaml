@@ -8,3 +8,7 @@ creation_rules:
       - age:
           - *personal
           - *realme
+  - path_regex: secrets/vps\.yaml$
+    key_groups:
+      - age:
+          - *personal

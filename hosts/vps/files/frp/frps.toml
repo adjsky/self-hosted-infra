@@ -1,0 +1,15 @@
+bindPort = 7000
+
+vhostHTTPPort = 8080
+vhostHTTPSPort = 8443
+
+auth.method = "token"
+auth.tokenSource.type = "file"
+auth.tokenSource.file.path = "/run/secrets/frp-token"
+
+transport.tls.force = true
+
+allowPorts = [{ single = 2222 }]
+
+log.to = "console"
+log.level = "info"

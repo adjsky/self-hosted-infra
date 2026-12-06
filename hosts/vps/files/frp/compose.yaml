@@ -1,0 +1,16 @@
+services:
+  frps:
+    image: ghcr.io/fatedier/frps:v0.72.0
+    container_name: frps
+    restart: unless-stopped
+    command: ["-c", "/etc/frp/frps.toml"]
+
+    ports:
+      - "7000:7000"
+      - "127.0.0.1:2222:2222"
+      - "80:8080"
+      - "443:8443"
+
+    volumes:
+      - ./frps.toml:/etc/frp/frps.toml:ro
+      - ./token:/run/secrets/frp-token:ro

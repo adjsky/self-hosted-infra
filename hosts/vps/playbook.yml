@@ -1,0 +1,90 @@
+- name: Configure VPS
+  hosts: vps
+
+  tasks:
+    - name: Install system packages
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - docker-compose
+        state: present
+
+    - name: Create deploy group
+      ansible.builtin.group:
+        name: deploy
+
+    - name: Create deploy user
+      ansible.builtin.user:
+        name: deploy
+        group: deploy
+        shell: /usr/sbin/nologin
+        create_home: true
+        password_lock: true
+
+    - name: Create SSH directory
+      ansible.builtin.file:
+        path: /home/deploy/.ssh
+        state: directory
+        owner: deploy
+        group: deploy
+        mode: "0700"
+
+    - name: Configure deploy authorized keys
+      ansible.builtin.copy:
+        src: files/ssh/deploy.authorized_keys
+        dest: /home/deploy/.ssh/authorized_keys
+        owner: deploy
+        group: deploy
+        mode: "0600"
+
+    - name: Create FRP directory
+      ansible.builtin.file:
+        path: /opt/frp
+        state: directory
+        owner: root
+        group: root
+        mode: "0700"
+
+    - name: Configure FRP
+      ansible.builtin.copy:
+        src: "files/frp/{{ item }}"
+        dest: "/opt/frp/{{ item }}"
+        owner: root
+        group: root
+        mode: "0644"
+      loop:
+        - compose.yaml
+        - frps.toml
+      diff: false
+      notify: Restart FRP
+
+    - name: Configure FRP token
+      ansible.builtin.copy:
+        content: "{{ lookup('ansible.builtin.pipe', sops_command) }}"
+        dest: /opt/frp/token
+        owner: root
+        group: root
+        mode: "0600"
+      vars:
+        sops_command: >-
+          sops --decrypt --extract '["frp"]["token"]'
+          {{ (playbook_dir ~ '/../../secrets/vps.yaml') | quote }}
+      no_log: true
+      diff: false
+      notify: Restart FRP
+
+  handlers:
+    - name: Validate FRP configuration
+      listen: Restart FRP
+      ansible.builtin.command:
+        cmd: docker compose run --rm --no-deps frps verify -c /etc/frp/frps.toml
+        chdir: /opt/frp
+      changed_when: false
+      when: not ansible_check_mode
+
+    - name: Recreate FRP container
+      listen: Restart FRP
+      ansible.builtin.command:
+        cmd: docker compose up -d --force-recreate frps
+        chdir: /opt/frp
+      when: not ansible_check_mode

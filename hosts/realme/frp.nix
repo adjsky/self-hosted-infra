@@ -2,6 +2,11 @@
 
 let
   network = import ../../lib/network.nix;
+  domains = [
+    "jodi.adjika.dev"
+    "warden.adjika.dev"
+    "anchor.adjika.dev"
+  ];
 in
 {
   sops.secrets."frp/token" = {
@@ -47,17 +52,17 @@ in
         }
         {
           name = "realme-http";
-          type = "tcp";
+          type = "http";
           localIP = "127.0.0.1";
           localPort = 80;
-          remotePort = 8080;
+          customDomains = domains;
         }
         {
           name = "realme-https";
-          type = "tcp";
+          type = "https";
           localIP = "127.0.0.1";
           localPort = 443;
-          remotePort = 8443;
+          customDomains = domains;
         }
       ];
     };
