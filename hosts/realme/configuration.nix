@@ -10,9 +10,10 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./ssh.nix
+    ./frp.nix
 
     ../../modules/ssh.nix
-    ../../modules/frp.nix
     ../../modules/laptop.nix
     ../../modules/sops.nix
     ../../modules/deploy.nix
@@ -51,6 +52,10 @@
     curl
     wget
     btop
+  ];
+
+  systemd.tmpfiles.rules = [
+    "d /srv/appdata 0700 containers users -"
   ];
 
   # This option defines the first version of NixOS you have installed on this particular machine,
