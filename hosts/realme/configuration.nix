@@ -16,6 +16,7 @@
     ../../modules/laptop.nix
     ../../modules/sops.nix
     ../../modules/deploy.nix
+    ../../modules/maintenance.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
