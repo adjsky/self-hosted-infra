@@ -17,6 +17,7 @@
     ../../modules/sops.nix
     ../../modules/deploy.nix
     ../../modules/maintenance.nix
+    ../../modules/podman.nix
   ];
 
   boot.loader.systemd-boot.enable = true;

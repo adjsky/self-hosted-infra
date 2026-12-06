@@ -1,0 +1,19 @@
+{ pkgs, ... }:
+
+{
+  virtualisation.podman = {
+    enable = true;
+    defaultNetwork.settings.dns_enabled = true;
+  };
+
+  environment.systemPackages = [
+    pkgs.podman-compose
+  ];
+
+  users.users.containers = {
+    isNormalUser = true;
+    home = "/var/lib/containers";
+    linger = true;
+    hashedPassword = "!";
+  };
+}
