@@ -1,5 +1,8 @@
 { config, ... }:
 
+let
+  network = import ../lib/network.nix;
+in
 {
   sops.secrets."frp/token" = {
     mode = "0400";
@@ -15,8 +18,8 @@
     role = "client";
 
     settings = {
-      serverAddr = "62.84.96.232";
-      serverPort = 7000;
+      serverAddr = network.vps.host;
+      serverPort = network.vps.frpPort;
 
       auth = {
         method = "token";

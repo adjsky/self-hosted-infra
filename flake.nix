@@ -32,18 +32,6 @@
           ./hosts/realme/configuration.nix
         ];
       };
-
-      deploy.nodes.realme = {
-        hostname = "realme";
-        sshUser = "deploy";
-        remoteBuild = true;
-
-        profiles.system = {
-          user = "root";
-          path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.realme;
-        };
-      };
-
-      checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
-    };
+    }
+    // import ./deploy.nix { inherit self deploy-rs; };
 }
