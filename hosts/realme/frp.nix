@@ -1,7 +1,7 @@
 { config, ... }:
 
 let
-  network = import ../lib/network.nix;
+  network = import ../../lib/network.nix;
 in
 {
   sops.secrets."frp/token" = {
