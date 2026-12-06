@@ -23,7 +23,7 @@
         create_home: true
         password_lock: true
 
-    - name: Create SSH directory
+    - name: Create bastion SSH directory
       ansible.builtin.file:
         path: /home/bastion/.ssh
         state: directory
@@ -31,7 +31,7 @@
         group: bastion
         mode: "0700"
 
-    - name: Configure bastion authorized keys
+    - name: Configure bastion SSH access
       ansible.builtin.copy:
         src: files/ssh/bastion.authorized_keys
         dest: /home/bastion/.ssh/authorized_keys
@@ -39,11 +39,11 @@
         group: bastion
         mode: "0600"
 
-    - name: Create Ansible group
+    - name: Create ansible group
       ansible.builtin.group:
         name: ansible
 
-    - name: Create Ansible user
+    - name: Create ansible user
       ansible.builtin.user:
         name: ansible
         group: ansible
@@ -51,7 +51,7 @@
         create_home: true
         password_lock: true
 
-    - name: Create Ansible SSH directory
+    - name: Create ansible SSH directory
       ansible.builtin.file:
         path: /home/ansible/.ssh
         state: directory
@@ -59,7 +59,7 @@
         group: ansible
         mode: "0700"
 
-    - name: Configure Ansible SSH access
+    - name: Configure ansible SSH access
       ansible.builtin.copy:
         src: files/ssh/ansible.authorized_keys
         dest: /home/ansible/.ssh/authorized_keys
@@ -67,7 +67,7 @@
         group: ansible
         mode: "0600"
 
-    - name: Configure Ansible sudo access
+    - name: Configure ansible sudo access
       ansible.builtin.copy:
         content: |
           ansible ALL=(root) NOPASSWD: ALL
