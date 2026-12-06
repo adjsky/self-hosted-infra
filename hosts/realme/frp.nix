@@ -1,7 +1,6 @@
 { config, ... }:
 
 let
-  network = import ../../lib/network.nix;
   domains = [
     "jodi.adjika.dev"
     "warden.adjika.dev"
@@ -23,8 +22,8 @@ in
     role = "client";
 
     settings = {
-      serverAddr = network.vps.host;
-      serverPort = network.vps.frpPort;
+      serverAddr = "gateway.adjika.dev";
+      serverPort = 7000;
 
       auth = {
         method = "token";

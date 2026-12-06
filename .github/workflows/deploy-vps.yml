@@ -1,0 +1,41 @@
+name: Deploy VPS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "hosts/vps/**"
+      - "secrets/vps.yaml"
+      - ".github/workflows/deploy-vps.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  queue: max
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: vps
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: nhedger/setup-sops@v2
+
+      - uses: dawidd6/action-ansible-playbook@v9
+        env:
+          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+        with:
+          playbook: hosts/vps/playbook.yml
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          known_hosts: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          options: |
+            --inventory hosts/vps/inventory.yml
+            --extra-vars ansible_user=ansible
+            --extra-vars ansible_host=gateway.adjika.dev

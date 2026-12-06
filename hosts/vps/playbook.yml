@@ -1,5 +1,6 @@
 - name: Configure VPS
   hosts: vps
+  become: true
 
   tasks:
     - name: Install system packages
@@ -7,35 +8,74 @@
         name:
           - docker.io
           - docker-compose
+          - sudo
         state: present
 
-    - name: Create deploy group
+    - name: Create bastion group
       ansible.builtin.group:
-        name: deploy
+        name: bastion
 
-    - name: Create deploy user
+    - name: Create bastion user
       ansible.builtin.user:
-        name: deploy
-        group: deploy
+        name: bastion
+        group: bastion
         shell: /usr/sbin/nologin
         create_home: true
         password_lock: true
 
     - name: Create SSH directory
       ansible.builtin.file:
-        path: /home/deploy/.ssh
+        path: /home/bastion/.ssh
         state: directory
-        owner: deploy
-        group: deploy
+        owner: bastion
+        group: bastion
         mode: "0700"
 
-    - name: Configure deploy authorized keys
+    - name: Configure bastion authorized keys
       ansible.builtin.copy:
-        src: files/ssh/deploy.authorized_keys
-        dest: /home/deploy/.ssh/authorized_keys
-        owner: deploy
-        group: deploy
+        src: files/ssh/bastion.authorized_keys
+        dest: /home/bastion/.ssh/authorized_keys
+        owner: bastion
+        group: bastion
         mode: "0600"
+
+    - name: Create Ansible group
+      ansible.builtin.group:
+        name: ansible
+
+    - name: Create Ansible user
+      ansible.builtin.user:
+        name: ansible
+        group: ansible
+        shell: /bin/bash
+        create_home: true
+        password_lock: true
+
+    - name: Create Ansible SSH directory
+      ansible.builtin.file:
+        path: /home/ansible/.ssh
+        state: directory
+        owner: ansible
+        group: ansible
+        mode: "0700"
+
+    - name: Configure Ansible SSH access
+      ansible.builtin.copy:
+        src: files/ssh/ansible.authorized_keys
+        dest: /home/ansible/.ssh/authorized_keys
+        owner: ansible
+        group: ansible
+        mode: "0600"
+
+    - name: Configure Ansible sudo access
+      ansible.builtin.copy:
+        content: |
+          ansible ALL=(root) NOPASSWD: ALL
+        dest: /etc/sudoers.d/ansible
+        owner: root
+        group: root
+        mode: "0440"
+        validate: /usr/sbin/visudo -cf %s
 
     - name: Create FRP directory
       ansible.builtin.file:

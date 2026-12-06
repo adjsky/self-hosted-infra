@@ -3,19 +3,27 @@ name: Deploy Realme
 on:
   push:
     branches: [main]
+    paths:
+      - "hosts/realme/**"
+      - "modules/**"
+      - "secrets/realme.yaml"
+      - "flake.nix"
+      - "flake.lock"
+      - "deploy.nix"
+      - ".github/workflows/deploy-realme.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: deploy-realme
-  cancel-in-progress: false
+  group: deploy
+  queue: max
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: production
+    environment: realme
     timeout-minutes: 60
 
     steps:

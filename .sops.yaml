@@ -1,6 +1,7 @@
 keys:
   - &personal age1g8lud7ccqkxtkpmrj90wuzz3ufsqszh84xtjdggz4chvwvcwhezszt85nd
   - &realme age1hfrg3qcnm62r6k9w33kgdwk4pypezk2cfldy3m0q6l0zxvl0qgcq64mdff
+  - &vps age1xkkjnmj7dvy0k9al9ssd3us8mpvdakpvpucxjf9h4mpgeuy4xd5s49mmr8
 
 creation_rules:
   - path_regex: secrets/realme\.yaml$
@@ -12,3 +13,4 @@ creation_rules:
     key_groups:
       - age:
           - *personal
+          - *vps

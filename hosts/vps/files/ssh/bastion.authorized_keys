@@ -1,0 +1,1 @@
+restrict,port-forwarding,permitopen="127.0.0.1:2222" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINlebKOk6tNHUVy2wD3B7PMzV7PZBMYNMC/EX2FnEyMv github-actions-realme

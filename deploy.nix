@@ -1,8 +1,5 @@
 { self, deploy-rs }:
 
-let
-  network = import ./lib/network.nix;
-in
 {
   deploy.nodes.realme = {
     hostname = "127.0.0.1";
@@ -13,7 +10,7 @@ in
       "-p"
       "2222"
       "-J"
-      "deploy@${network.vps.host}"
+      "bastion@gateway.adjika.dev"
       "-o"
       "HostKeyAlias=realme"
       "-o"

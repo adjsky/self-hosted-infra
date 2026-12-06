@@ -10,7 +10,7 @@
     ];
 
     deploy.openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFCbCTgtUCyqXJGBB3f6wLAFXbRtZFFITAJfsVHvBLMg github-actions-deploy"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINlebKOk6tNHUVy2wD3B7PMzV7PZBMYNMC/EX2FnEyMv github-actions-realme"
     ];
   };
 }
