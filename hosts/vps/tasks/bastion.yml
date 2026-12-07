@@ -1,0 +1,27 @@
+- name: Create bastion group
+  ansible.builtin.group:
+    name: bastion
+
+- name: Create bastion user
+  ansible.builtin.user:
+    name: bastion
+    group: bastion
+    shell: /usr/sbin/nologin
+    create_home: true
+    password_lock: true
+
+- name: Create bastion SSH directory
+  ansible.builtin.file:
+    path: /home/bastion/.ssh
+    state: directory
+    owner: bastion
+    group: bastion
+    mode: "0700"
+
+- name: Configure bastion authorized keys
+  ansible.builtin.copy:
+    src: files/ssh/bastion.authorized_keys
+    dest: /home/bastion/.ssh/authorized_keys
+    owner: bastion
+    group: bastion
+    mode: "0600"

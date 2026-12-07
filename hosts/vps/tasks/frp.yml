@@ -1,0 +1,35 @@
+- name: Create FRP directory
+  ansible.builtin.file:
+    path: /opt/frp
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: Configure FRP
+  ansible.builtin.copy:
+    src: "files/frp/{{ item }}"
+    dest: "/opt/frp/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - compose.yaml
+    - frps.toml
+  diff: false
+  notify: Restart FRP
+
+- name: Configure FRP token
+  ansible.builtin.copy:
+    content: "{{ lookup('ansible.builtin.pipe', sops_command) }}"
+    dest: /opt/frp/token
+    owner: root
+    group: root
+    mode: "0600"
+  vars:
+    sops_command: >-
+      sops --decrypt --extract '["frp"]["token"]'
+      {{ (playbook_dir ~ '/../../secrets/vps.yaml') | quote }}
+  no_log: true
+  diff: false
+  notify: Restart FRP

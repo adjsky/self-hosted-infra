@@ -1,0 +1,37 @@
+- name: Create Ansible group
+  ansible.builtin.group:
+    name: ansible
+
+- name: Create Ansible user
+  ansible.builtin.user:
+    name: ansible
+    group: ansible
+    shell: /bin/bash
+    create_home: true
+    password_lock: true
+
+- name: Create Ansible SSH directory
+  ansible.builtin.file:
+    path: /home/ansible/.ssh
+    state: directory
+    owner: ansible
+    group: ansible
+    mode: "0700"
+
+- name: Configure Ansible SSH access
+  ansible.builtin.copy:
+    src: files/ssh/ansible.authorized_keys
+    dest: /home/ansible/.ssh/authorized_keys
+    owner: ansible
+    group: ansible
+    mode: "0600"
+
+- name: Configure Ansible sudo access
+  ansible.builtin.copy:
+    content: |
+      ansible ALL=(root) NOPASSWD: ALL
+    dest: /etc/sudoers.d/ansible
+    owner: root
+    group: root
+    mode: "0440"
+    validate: /usr/sbin/visudo -cf %s

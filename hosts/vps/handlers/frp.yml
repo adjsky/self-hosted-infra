@@ -1,0 +1,14 @@
+- name: Validate FRP configuration
+  listen: Restart FRP
+  ansible.builtin.command:
+    cmd: docker compose run --rm --no-deps frps verify -c /etc/frp/frps.toml
+    chdir: /opt/frp
+  changed_when: false
+  when: not ansible_check_mode
+
+- name: Recreate FRP container
+  listen: Restart FRP
+  ansible.builtin.command:
+    cmd: docker compose up -d --force-recreate frps
+    chdir: /opt/frp
+  when: not ansible_check_mode
