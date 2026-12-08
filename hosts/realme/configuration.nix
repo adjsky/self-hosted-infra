@@ -15,6 +15,7 @@
     ./caddy.nix
 
     ./services/postgres.nix
+    ./services/vaultwarden.nix
 
     ../../modules/ssh.nix
     ../../modules/laptop.nix
