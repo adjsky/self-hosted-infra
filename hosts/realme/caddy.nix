@@ -24,5 +24,25 @@
         file_server
       '';
     };
+
+    virtualHosts."warden.adjika.dev" = {
+      logFormat = "format console";
+
+      extraConfig = ''
+        encode
+
+        header {
+          Strict-Transport-Security "max-age=31536000"
+          X-Frame-Options "SAMEORIGIN"
+          X-Robots-Tag "noindex, nofollow"
+          X-Content-Type-Options "nosniff"
+          -Server
+        }
+
+        reverse_proxy 127.0.0.1:8222 {
+          header_up X-Real-IP {remote_host}
+        }
+      '';
+    };
   };
 }
