@@ -63,6 +63,7 @@ in
             localIP = "127.0.0.1";
             localPort = 443;
             customDomains = builtins.attrNames config.services.caddy.virtualHosts;
+            transport.proxyProtocolVersion = "v2";
           }
         ];
       };
