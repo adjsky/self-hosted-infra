@@ -14,6 +14,8 @@
     ./frp.nix
     ./caddy.nix
 
+    ./services/postgres.nix
+
     ../../modules/ssh.nix
     ../../modules/laptop.nix
     ../../modules/sops.nix
