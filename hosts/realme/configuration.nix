@@ -58,7 +58,7 @@
   ];
 
   systemd.tmpfiles.rules = [
-    "d /srv/appdata 0700 containers users -"
+    "d /srv/appdata 0711 root root -"
   ];
 
   # This option defines the first version of NixOS you have installed on this particular machine,

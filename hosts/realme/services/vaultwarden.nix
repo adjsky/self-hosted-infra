@@ -11,6 +11,14 @@
     restartUnits = [ "vaultwarden.service" ];
   };
 
+  systemd.tmpfiles.rules = [
+    "d /srv/appdata/vaultwarden 0700 vaultwarden vaultwarden -"
+  ];
+
+  systemd.services.vaultwarden.serviceConfig.ReadWritePaths = [
+    "/srv/appdata/vaultwarden"
+  ];
+
   services.vaultwarden = {
     enable = true;
     dbBackend = "postgresql";
@@ -24,6 +32,7 @@
       ROCKET_PORT = 8222;
       SIGNUPS_ALLOWED = false;
       SHOW_PASSWORD_HINT = false;
+      DATA_FOLDER = "/srv/appdata/vaultwarden";
     };
   };
 }
