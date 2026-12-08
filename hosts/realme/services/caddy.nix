@@ -45,6 +45,18 @@
       '';
     };
 
+    virtualHosts."jodi-pg.adjika.dev" = {
+      logFormat = "format console";
+
+      extraConfig = ''
+        encode
+
+        reverse_proxy 127.0.0.1:8102 {
+          header_up X-Real-IP {remote_host}
+        }
+      '';
+    };
+
     virtualHosts."anchor.adjika.dev" = {
       logFormat = "format console";
 

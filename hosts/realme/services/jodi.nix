@@ -54,7 +54,7 @@
     image = "ghcr.io/adjsky/jodi:0.25.1";
     podman.user = "containers";
 
-    ports = [ "127.0.0.1:8103:8000" ];
+    ports = [ "127.0.0.1:8102:8000" ];
 
     environment = {
       APP_URL_SCHEME = "https";
