@@ -17,6 +17,7 @@
     ./services/postgres.nix
     ./services/vaultwarden.nix
     ./services/anchor.nix
+    ./services/jodi.nix
 
     ../../modules/ssh.nix
     ../../modules/laptop.nix

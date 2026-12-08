@@ -38,7 +38,7 @@
   };
 
   virtualisation.oci-containers.containers.anchor = {
-    image = "ghcr.io/zhfahim/anchor:latest";
+    image = "ghcr.io/zhfahim/anchor:0.18.1";
     podman.user = "containers";
 
     ports = [ "127.0.0.1:8109:3000" ];
