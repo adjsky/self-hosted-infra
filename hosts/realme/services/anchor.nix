@@ -41,7 +41,7 @@
     image = "ghcr.io/zhfahim/anchor:latest";
     podman.user = "containers";
 
-    ports = [ "127.0.0.1:3000:3000" ];
+    ports = [ "127.0.0.1:8109:3000" ];
 
     environment = {
       APP_URL = "https://anchor.adjika.dev";

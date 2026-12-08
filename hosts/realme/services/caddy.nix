@@ -39,7 +39,19 @@
           -Server
         }
 
-        reverse_proxy 127.0.0.1:8222 {
+        reverse_proxy 127.0.0.1:8101 {
+          header_up X-Real-IP {remote_host}
+        }
+      '';
+    };
+
+    virtualHosts."anchor.adjika.dev" = {
+      logFormat = "format console";
+
+      extraConfig = ''
+        encode
+
+        reverse_proxy 127.0.0.1:8109 {
           header_up X-Real-IP {remote_host}
         }
       '';

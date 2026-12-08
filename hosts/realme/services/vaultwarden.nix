@@ -29,7 +29,7 @@
     config = {
       DOMAIN = "https://warden.adjika.dev";
       ROCKET_ADDRESS = "127.0.0.1";
-      ROCKET_PORT = 8222;
+      ROCKET_PORT = 8101;
       SIGNUPS_ALLOWED = false;
       SHOW_PASSWORD_HINT = false;
       DATA_FOLDER = "/srv/appdata/vaultwarden";
