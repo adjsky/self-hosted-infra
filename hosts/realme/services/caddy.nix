@@ -45,7 +45,7 @@
       '';
     };
 
-    virtualHosts."jodi-pg.adjika.dev" = {
+    virtualHosts."jodi.adjika.dev" = {
       logFormat = "format console";
 
       extraConfig = ''

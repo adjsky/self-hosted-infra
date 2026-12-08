@@ -58,7 +58,7 @@
 
     environment = {
       APP_URL_SCHEME = "https";
-      APP_URL_HOSTNAME = "jodi-pg.adjika.dev";
+      APP_URL_HOSTNAME = "jodi.adjika.dev";
 
       APP_ID = "io.github.adjsky.jodi";
       ASSETLINKS_SHA256_CERT_FINGERPRINTS = "A3:DF:FB:81:15:03:DC:00:75:C1:77:28:79:DF:80:4B:3F:1C:47:39:1C:A7:C2:A1:94:6F:93:13:B9:0C:C9:CB";
