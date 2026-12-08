@@ -9,7 +9,7 @@ auth.tokenSource.file.path = "/run/secrets/frp-token"
 
 transport.tls.force = true
 
-allowPorts = [{ single = 2222 }]
+allowPorts = [{ single = 2222 }, { single = 25565 }, { single = 24455 }]
 
 log.to = "console"
 log.level = "info"
