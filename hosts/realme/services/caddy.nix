@@ -20,7 +20,7 @@
       extraConfig = ''
         encode
 
-        root * ${./www/adjika.dev}
+        root * ${../www/adjika.dev}
         file_server
       '';
     };
