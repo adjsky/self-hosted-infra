@@ -1,7 +1,6 @@
 - name: Install system packages
   ansible.builtin.apt:
     name:
-      - docker.io
-      - docker-compose
       - sudo
+      - ca-certificates
     state: present

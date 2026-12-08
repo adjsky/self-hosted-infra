@@ -4,6 +4,7 @@
 
   tasks:
     - ansible.builtin.import_tasks: tasks/packages.yml
+    - ansible.builtin.import_tasks: tasks/docker.yml
     - ansible.builtin.import_tasks: tasks/bastion.yml
     - ansible.builtin.import_tasks: tasks/ansible.yml
     - ansible.builtin.import_tasks: tasks/frp.yml
