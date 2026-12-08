@@ -10,12 +10,13 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./ssh.nix
-    ./frp.nix
-    ./caddy.nix
 
+    ./services/ssh.nix
+    ./services/frp.nix
+    ./services/caddy.nix
     ./services/postgres.nix
     ./services/vaultwarden.nix
+    ./services/anchor.nix
 
     ../../modules/ssh.nix
     ../../modules/laptop.nix
@@ -23,6 +24,7 @@
     ../../modules/deploy.nix
     ../../modules/maintenance.nix
     ../../modules/podman.nix
+    ../../modules/postgres.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
