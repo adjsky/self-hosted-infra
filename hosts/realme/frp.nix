@@ -1,12 +1,5 @@
 { config, ... }:
 
-let
-  domains = [
-    "jodi.adjika.dev"
-    "warden.adjika.dev"
-    "anchor.adjika.dev"
-  ];
-in
 {
   sops.secrets."frp/token" = {
     mode = "0400";
@@ -54,14 +47,14 @@ in
           type = "http";
           localIP = "127.0.0.1";
           localPort = 80;
-          customDomains = domains;
+          customDomains = builtins.attrNames config.services.caddy.virtualHosts;
         }
         {
           name = "realme-https";
           type = "https";
           localIP = "127.0.0.1";
           localPort = 443;
-          customDomains = domains;
+          customDomains = builtins.attrNames config.services.caddy.virtualHosts;
         }
       ];
     };

@@ -12,6 +12,7 @@
     ./hardware-configuration.nix
     ./ssh.nix
     ./frp.nix
+    ./caddy.nix
 
     ../../modules/ssh.nix
     ../../modules/laptop.nix
