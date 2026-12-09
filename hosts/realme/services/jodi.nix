@@ -51,7 +51,7 @@
   };
 
   virtualisation.oci-containers.containers.jodi = {
-    image = "ghcr.io/adjsky/jodi:0.26.4";
+    image = "ghcr.io/adjsky/jodi:0.26.5";
     podman.user = "containers";
 
     ports = [ "127.0.0.1:8102:8000" ];
