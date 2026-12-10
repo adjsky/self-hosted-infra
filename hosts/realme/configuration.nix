@@ -18,6 +18,7 @@
     ./services/vaultwarden.nix
     ./services/anchor.nix
     ./services/jodi.nix
+    ./services/backup.nix
 
     ../../modules/ssh.nix
     ../../modules/laptop.nix
