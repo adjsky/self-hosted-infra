@@ -21,8 +21,8 @@
 - name: Configure Gatus secrets
   ansible.builtin.copy:
     content: |
-      TELEGRAM_BOT_TOKEN={{ secrets.gatus['telegram-bot-token'] }}
-      TELEGRAM_CHAT_ID={{ secrets.gatus['telegram-chat-id'] }}
+      TELEGRAM_BOT_TOKEN={{ secrets.gatus['tg-bot-token'] }}
+      TELEGRAM_CHAT_ID={{ secrets.gatus['tg-chat-id'] }}
     dest: /opt/gatus/.env
     owner: root
     group: root
