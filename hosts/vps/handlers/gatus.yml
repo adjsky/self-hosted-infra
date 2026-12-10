@@ -1,0 +1,6 @@
+- name: Recreate Gatus container
+  listen: Restart Gatus
+  ansible.builtin.command:
+    cmd: docker compose up -d --force-recreate gatus
+    chdir: /opt/gatus
+  when: not ansible_check_mode

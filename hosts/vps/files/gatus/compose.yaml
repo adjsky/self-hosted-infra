@@ -1,0 +1,19 @@
+name: gatus
+
+services:
+  gatus:
+    image: ghcr.io/twin/gatus:v5.38.0
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8085:8080"
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./config.yaml:/config/config.yaml:ro
+      - data:/data
+
+volumes:
+  data:

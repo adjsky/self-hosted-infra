@@ -2,12 +2,24 @@
   hosts: vps
   become: true
 
+  pre_tasks:
+    - name: Load secrets
+      ansible.builtin.set_fact:
+        secrets: "{{ lookup('ansible.builtin.pipe', sops_command) | from_yaml }}"
+      vars:
+        sops_command: >-
+          sops --decrypt
+          {{ (playbook_dir ~ '/../../secrets/vps.yaml') | quote }}
+      no_log: true
+
   tasks:
     - ansible.builtin.import_tasks: tasks/packages.yml
     - ansible.builtin.import_tasks: tasks/docker.yml
     - ansible.builtin.import_tasks: tasks/bastion.yml
     - ansible.builtin.import_tasks: tasks/ansible.yml
     - ansible.builtin.import_tasks: tasks/frp.yml
+    - ansible.builtin.import_tasks: tasks/gatus.yml
 
   handlers:
     - ansible.builtin.import_tasks: handlers/frp.yml
+    - ansible.builtin.import_tasks: handlers/gatus.yml

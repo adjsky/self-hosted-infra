@@ -1,3 +1,5 @@
+name: frp
+
 services:
   frps:
     image: ghcr.io/fatedier/frps:v0.72.0

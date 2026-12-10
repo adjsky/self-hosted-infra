@@ -1,0 +1,32 @@
+- name: Create Gatus directory
+  ansible.builtin.file:
+    path: /opt/gatus
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: Configure Gatus
+  ansible.builtin.copy:
+    src: "files/gatus/{{ item }}"
+    dest: "/opt/gatus/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - compose.yaml
+    - config.yaml
+  notify: Restart Gatus
+
+- name: Configure Gatus secrets
+  ansible.builtin.copy:
+    content: |
+      TELEGRAM_BOT_TOKEN={{ secrets.gatus['telegram-bot-token'] }}
+      TELEGRAM_CHAT_ID={{ secrets.gatus['telegram-chat-id'] }}
+    dest: /opt/gatus/.env
+    owner: root
+    group: root
+    mode: "0600"
+  no_log: true
+  diff: false
+  notify: Restart Gatus
