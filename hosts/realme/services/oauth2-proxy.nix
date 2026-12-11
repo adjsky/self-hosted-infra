@@ -19,7 +19,7 @@
   services.oauth2-proxy = {
     enable = true;
     provider = "github";
-    scope = "user:email";
+    scope = "user:email read:org";
     keyFile = config.sops.templates."oauth2-proxy.env".path;
 
     httpAddress = "127.0.0.1:4180";
