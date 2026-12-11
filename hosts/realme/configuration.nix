@@ -14,6 +14,8 @@
     ./services/ssh.nix
     ./services/frp.nix
     ./services/caddy.nix
+    ./services/oauth2-proxy.nix
+    ./services/gatus.nix
     ./services/postgres.nix
     ./services/vaultwarden.nix
     ./services/anchor.nix

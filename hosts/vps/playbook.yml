@@ -18,8 +18,6 @@
     - ansible.builtin.import_tasks: tasks/bastion.yml
     - ansible.builtin.import_tasks: tasks/ansible.yml
     - ansible.builtin.import_tasks: tasks/frp.yml
-    - ansible.builtin.import_tasks: tasks/gatus.yml
 
   handlers:
     - ansible.builtin.import_tasks: handlers/frp.yml
-    - ansible.builtin.import_tasks: handlers/gatus.yml
