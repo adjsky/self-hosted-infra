@@ -74,7 +74,7 @@ in
       GATUS_DB_PASSWORD=${config.sops.placeholder."gatus/db-password"}
       TELEGRAM_BOT_TOKEN=${config.sops.placeholder."gatus/tg-bot-token"}
       TELEGRAM_CHAT_ID=${config.sops.placeholder."gatus/tg-chat-id"}
-      TELEGRAM_PROXY_URL=${config.sops.placeholder."gatus/telegram-proxy-url"}
+      TELEGRAM_PROXY_URL=${config.sops.placeholder."gatus/tg-proxy-url"}
     '';
   };
 
